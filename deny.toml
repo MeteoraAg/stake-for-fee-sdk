@@ -84,6 +84,9 @@ ignore = [
     { id = "RUSTSEC-2024-0388", reason = "derivative is unmaintained, no fix. Pulled in by solana-program 1.16 through the arkworks 0.4 crates" },
     { id = "RUSTSEC-2025-0161", reason = "libsecp256k1 is unmaintained, no fix. Pulled in by solana-program and solana-sdk 1.16" },
     { id = "RUSTSEC-2024-0436", reason = "paste is unmaintained, no fix. Pulled in by solana-program 1.16 through the arkworks 0.4 crates" },
+    { id = "RUSTSEC-2026-0542", reason = "humantime is unmaintained because it wraps chrono; no drop-in replacement is reachable through Solana 1.16" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained; all versions are affected and Solana 1.16 still depends on it" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 3.2.1 is pinned by Solana 1.16; patched 5.1.0 is incompatible. Advisory affects the AVX-512 backend only, and CI builds on stable without that backend" },
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
 # If this is false, then it uses a built-in git library.
