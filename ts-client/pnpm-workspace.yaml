@@ -1,15 +1,3 @@
-# only resolve versions published at least a week ago (in minutes), a compromised release is
-# usually caught and unpublished within days
-minimumReleaseAge: 10080
-
-overrides:
-  # @meteora-ag/dynamic-amm-sdk pins bn.js 5.2.1 (GHSA-378v-28hj-76wf)
-  "bn.js@5": ^5.2.3
-  # @solana/spl-token-registry > cross-fetch pins node-fetch 2.6.1 (GHSA-r683-j2x4-v87g)
-  "node-fetch@2": ^2.6.7
-  # rpc-websockets 9.3.9 needs uuid 14, which is ESM only and jest can't require it. 9.3.10
-  # drops uuid but is deprecated
-  "rpc-websockets@9": 9.3.8
 
 auditConfig:
   # Advisories of transitive dependencies that need a major bump upstream, checked as not
@@ -32,3 +20,30 @@ auditConfig:
     - GHSA-v5mp-jgw5-2x6j
     # uuid 8 (fixed in 11): jayson only calls v4, the advisory is v3/v5/v6 with `buf`
     - GHSA-w5hq-g745-h8pq
+# only resolve versions published at least a week ago (in minutes), a compromised release is
+# usually caught and unpublished within days
+minimumReleaseAge: 10080
+
+overrides:
+  # @meteora-ag/dynamic-amm-sdk pins bn.js 5.2.1 (GHSA-378v-28hj-76wf)
+  "bn.js@5": ^5.2.3
+  cross-spawn@>=7.0.0 <7.1.0: '>=7.1.0'
+  cross-spawn@>=7.0.0 <7.1.1: '>=7.1.1'
+  cross-spawn@>=7.0.4 <7.1.0: '>=7.1.0'
+  esbuild@>=0.27.3 <0.28.1: '>=0.28.1'
+  # @solana/spl-token-registry > cross-fetch pins node-fetch 2.6.1 (GHSA-r683-j2x4-v87g)
+  "node-fetch@2": ^2.6.7
+  # rpc-websockets 9.3.9 needs uuid 14, which is ESM only and jest can't require it. 9.3.10
+  # drops uuid but is deprecated
+  "rpc-websockets@9": 9.3.8
+  semver@>=6.0.0 <6.3.2: '>=6.3.2'
+  semver@>=7.0.0 <7.8.6: '>=7.8.6'
+  stream-json@<3.6.0: '>=3.6.0'
+  stream-json@<=3.4.0: '>=3.5.0'
+  stream-json@<=3.5.0: '>=3.6.0'
+  toml@<4.1.2: '>=4.1.2'
+  toml@<4.2.0: '>=4.2.0'
+  toml@<=5.0.0: '>=5.0.1'
+  uuid@<11.1.1: '>=11.1.1'
+  ws@>=7.0.0 <7.5.14: '>=7.5.14'
+  ws@>=8.0.0 <8.23.0: '>=8.23.0'
